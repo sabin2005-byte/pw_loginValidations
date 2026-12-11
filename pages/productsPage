@@ -1,0 +1,13 @@
+import {Page, Locator} from '@playwright/test';
+
+export class addEachProduct {
+    readonly page:Page;
+    readonly product:Locator;
+
+    constructor (page:Page) {
+        this.page = page;
+        this.product = page.locator('')
+
+    }
+
+}
