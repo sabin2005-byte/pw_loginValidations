@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
-import { loginPage } from '../pages/loginPage.ts'
+import { loginPage } from '../pages/loginPage'
+import { productsPage } from '../pages/productsPage.js'
 
 // Reset storageState so tests start logged out
 test.use({ storageState: { cookies: [], origins: [] } });
@@ -15,15 +16,21 @@ test.use({ storageState: { cookies: [], origins: [] } });
 // })
 
 
-test('login test2', async ({ page }) => {
+// test('login test2', async ({ page }) => {
 
-    //const testLogin = new loginPage(page);
+//     const testLogin = new loginPage(page);
 
-    await expect(page.getByText('Sauce Labs Backpack')).toBeVisible();
+//     await expect(page.getByText('Sauce Labs Backpack')).toBeVisible();
+
+// })
+
+test('confirm products page', async ({ page }) => {
+
+    const productPage = new productsPage(page);
+    await productPage.gotoProductsPage();
+    await productPage.confirmProductsPage();
 
 })
-
-
 
 
 
