@@ -2,23 +2,39 @@ import { Page, Locator } from '@playwright/test'
 
 export class loginPage {
     readonly page: Page;
-    readonly userName: Locator;
-    readonly passWord: Locator;
+    readonly loginLogo: Locator;
+    readonly usernameInputBox: Locator;
+    readonly passwordInputBox: Locator;
     readonly loginButton: Locator;
 
     constructor(page: Page) {
         this.page = page;
-        this.userName = page.locator('#user-name');
-        this.passWord = page.locator('#password');
-        this.loginButton = page.locator('input.submit-button');
+        this.loginLogo = page.locator('.login_logo');
+        this.usernameInputBox = page.locator('#user-name');
+        this.passwordInputBox = page.locator('#password');
+        this.loginButton = page.getByRole('button', { name: 'Login' });
+        //this.loginButton = page.locator('input.submit-button');
     }
 
     async gotoLoginPage(){
-        await this.page.goto('https://www.saucedemo.com/');
-    }    
+        await this.page.goto('/');
+    }
+
+    async fillUsername(username: string) {
+        await this.usernameInputBox.fill(username);
+    }
+
+    async fillPassword(password: string) {
+        await this.passwordInputBox.fill(password);
+    }
+
+    async clickLoginButton() {
+        await this.loginButton.click();
+    }
+
     async populateUserName(userName: string, password:string) {
-        await this.userName.fill(userName);
-        await this.passWord.fill(password);
+        await this.usernameInputBox.fill(userName);
+        await this.passwordInputBox.fill(password);
         await this.loginButton.click();
     }
 
