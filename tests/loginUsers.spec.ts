@@ -22,6 +22,7 @@ test ('Verify Login Page', async ({ page }) => {
 
     await testLoginPage.gotoLoginPage();
     await expect(testLoginPage.loginLogo).toHaveText('Swag Labs');
+    await expect(testLoginPage.page).toHaveScreenshot();
 })
 
 test ('Verify standard user can login successfully with valid credentials', async ({ page }) => {

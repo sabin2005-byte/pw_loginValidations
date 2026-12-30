@@ -6,6 +6,7 @@ export class loginPage {
     readonly usernameInputBox: Locator;
     readonly passwordInputBox: Locator;
     readonly loginButton: Locator;
+    readonly errorMessage: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -13,10 +14,10 @@ export class loginPage {
         this.usernameInputBox = page.locator('#user-name');
         this.passwordInputBox = page.locator('#password');
         this.loginButton = page.getByRole('button', { name: 'Login' });
-        //this.loginButton = page.locator('input.submit-button');
+        this.errorMessage = page.locator('[data-test="error"]');
     }
 
-    async gotoLoginPage(){
+    async gotoLoginPage() {
         await this.page.goto('/');
     }
 
@@ -32,13 +33,14 @@ export class loginPage {
         await this.loginButton.click();
     }
 
-    async populateUserName(userName: string, password:string) {
+    async populateUserNamePW(userName: string, password: string) {
         await this.usernameInputBox.fill(userName);
         await this.passwordInputBox.fill(password);
         await this.loginButton.click();
     }
 
-    async verifyLogin(){
+
+    async verifyLogin() {
         await this.page.waitForURL('https://www.saucedemo.com/inventory.html')
     }
 
