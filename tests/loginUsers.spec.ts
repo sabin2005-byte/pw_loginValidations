@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test'
 import { loginPage } from '../pages/loginPage'
-import { productsPage } from '../pages/productsPage.js'
+import { productsPage } from '../pages/productsPage'
 
 // Reset storageState so tests start logged out
-test.use({ storageState: { cookies: [], origins: [] } });
+// test.use({ storageState: { cookies: [], origins: [] } });
 
 // test('login test', async ({ page }) => {
 
@@ -16,20 +16,24 @@ test.use({ storageState: { cookies: [], origins: [] } });
 // })
 
 
-// test('login test2', async ({ page }) => {
+test ('Verify Login Page', async ({ page }) => {
 
-//     const testLogin = new loginPage(page);
+    const testLoginPage = new loginPage(page);
 
-//     await expect(page.getByText('Sauce Labs Backpack')).toBeVisible();
+    await testLoginPage.gotoLoginPage();
+    await expect(testLoginPage.loginLogo).toHaveText('Swag Labs');
+})
 
-// })
+test ('Verify standard user can login successfully with valid credentials', async ({ page }) => {
 
-test('confirm products page', async ({ page }) => {
+    const testLoginPage = new loginPage(page);
+    const testProductPage = new productsPage(page);
 
-    const productPage = new productsPage(page);
-    await productPage.gotoProductsPage();
-    await productPage.confirmProductsPage();
-
+    await testLoginPage.gotoLoginPage();
+    await testLoginPage.fillUsername('standard_user');
+    await testLoginPage.fillPassword('secret_sauce');
+    await testLoginPage.clickLoginButton();
+    await testProductPage.confirmProductsPage();
 })
 
 

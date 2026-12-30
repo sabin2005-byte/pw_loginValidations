@@ -1,20 +1,27 @@
 import { test as setup, expect } from '@playwright/test';
 import path from 'path';
+import { loginPage } from '../pages/loginPage';
+import { productsPage } from '../pages/productsPage';
 
 const authFile = path.join(__dirname, '../playwright/.auth/user.json');
 
 setup('authenticate', async ({ page }) => {
   // Perform authentication steps. Replace these actions with your own.
-  await page.goto('https://www.saucedemo.com/');
-  await page.getByLabel('Username').fill('standard_user');
-  await page.getByLabel('Password').fill('secret_sauce');
-  await page.getByRole('button', { name: 'Login' }).click();
+  
+  const testLoginPage = new loginPage(page);
+  const testProductPage = new productsPage(page);
+  
+  await page.goto('/');
+  await testLoginPage.fillUsername('standard_user');
+  await testLoginPage.fillPassword('secret_sauce');
+  await testLoginPage.clickLoginButton();
   // Wait until the page receives the cookies.
   //
   // Sometimes login flow sets cookies in the process of several redirects.
   // Wait for the final URL to ensure that the cookies are actually set.
-  await expect(page).toHaveURL('https://www.saucedemo.com/inventory.html');
-  await expect(page.locator('.title')).toHaveText('Products');
+  await testProductPage.confirmProductsPage();
+  // await expect(page).toHaveURL('https://www.saucedemo.com/inventory.html');
+  // await expect(page.locator('.title')).toHaveText('Products');
   // Alternatively, you can wait until the page reaches a state where all cookies are set.
   //await expect(page.getByRole('button', {name: 'Add to cart'})).toBeVisible();
 
