@@ -14,7 +14,7 @@ export class addEachProduct {
     }    
 
     async confirmProductsPage(){
-        await this.page.waitForURL('https://www.saucedemo.com/inventory.html')
+        await this.page.waitForURL('https://www.saucedemo.com/inventory.html') //change
     }
 
 }
